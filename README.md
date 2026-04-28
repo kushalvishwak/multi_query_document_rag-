@@ -1,16 +1,34 @@
 # Modular PDF RAG Project
 
-This project converts the notebook pipeline into a modular codebase with these stages:
+This project is a modular Retrieval-Augmented Generation (RAG) system designed for processing and querying PDF documents. It transforms a notebook-based pipeline into a structured codebase that handles multi-query document retrieval, enabling efficient and accurate responses to user queries with citations.
 
-1. Data Ingestion  
-2. Parsing  
-3. Chunking  
-4. Embedding  
-5. Store to Vector DB  
-6. User Query  
-7. Retrieval  
-8. Augmentation + Prompt via LLM  
-9. Context-based Answer + Citations  
+The system supports:
+- **Multi-Query Approach**: Generates multiple query variations for comprehensive retrieval
+- **Modular Architecture**: Separated concerns for ingestion, embedding, retrieval, and generation
+- **Agentic Components**: Includes policy agents for specialized document handling
+- **Vector Storage**: Uses ChromaDB for efficient vector similarity search
+
+## RAG Pipeline Workflow
+
+```mermaid
+graph TD
+    A[User Uploads PDF] --> B[Data Ingestion]
+    B --> C[Parsing]
+    C --> D[Chunking]
+    D --> E[Embedding Generation]
+    E --> F[Store in ChromaDB Vector Store]
+    
+    G[User Query] --> H[Multi-Query Generation]
+    H --> I[Parallel Retrieval from Vector DB]
+    I --> J[Context Augmentation]
+    J --> K[LLM Generation]
+    K --> L[Answer with Citations]
+```
+
+The workflow consists of two main phases:
+
+1. **Ingestion Pipeline**: Processes uploaded PDFs through parsing, chunking, embedding, and storage
+2. **Query Pipeline**: Handles user queries by generating multiple queries, retrieving relevant chunks, augmenting context, and generating cited answers
 
 ## Project Structure
 
